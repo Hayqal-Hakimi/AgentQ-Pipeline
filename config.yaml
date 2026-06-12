@@ -1,0 +1,76 @@
+# AgentQ Config — Single Source of Truth
+# Semua perubahan: edit sini SAHAJA. Jangan sentuh Python.
+
+version: 1
+
+# --- Environment ---
+kb_root: "/home/hayqal/Documents/nexus/knowledge-center/knowledge-base"
+prompts_dir: "agents"
+
+# --- Model ---
+# Default untuk semua agent. Override per-agent dalam agents/*/config.yaml
+default_model: "deepseek/deepseek-v4-flash"
+
+# --- State Schema ---
+# Auto-built. Jangan edit kecuali tambah field baru yang semua agent perlukan.
+state_fields:
+  - task: str
+  - requirements: str
+  - iac_code: str
+  - security_findings: str
+  - approved: bool
+  - deployment_status: str
+  - cost_estimate: str
+  - final_report: str
+  - debug_attempts: int
+
+# --- Flow Pipeline ---
+flow:
+  # Stage 1: Sequential (linear)
+  - requirement
+  - iac
+  - security
+
+  # Stage 2: Decision
+  - decision:
+      field: approved       # check state['approved']
+      pass:                 # approved == True
+        - deployer
+        - cost_estimator
+        - reporting
+        - self_improve
+        - end
+      fail:                 # approved == False
+        - debug
+        - goto: security    # loop back
+
+  # Stage 3: After deploy (automatic)
+  # cost_estimator → reporting → end (defined in stage 2 true branch)
+
+# --- Agent Registry ---
+# Nama agent mesti match folder dalam agents/
+agents:
+  requirement:
+    order: 1
+    description: "Clarify technical requirements"
+  iac:
+    order: 2
+    description: "Generate infrastructure code"
+  security:
+    order: 3
+    description: "Security audit gate"
+  deployer:
+    order: 4
+    description: "Deploy infrastructure"
+  cost_estimator:
+    order: 5
+    description: "Estimate monthly cost"
+  reporting:
+    order: 6
+    description: "Compile final report"
+  debug:
+    order: 99
+    description: "Fix security issues (only on failure)"
+  self_improve:
+    order: 7
+    description: "Auto-save new knowledge from pipeline runs"

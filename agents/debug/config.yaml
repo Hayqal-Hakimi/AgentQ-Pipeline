@@ -1,0 +1,8 @@
+# Debug Agent Config
+model: "deepseek/deepseek-v4-pro"  # Debug = berat, perbanyakkan pro
+output_field: iac_code  # return fixed IaC code
+also_returns: [debug_attempts]  # increment counter
+kb_folders:
+  - linux
+  - security
+  - aws/notion-aws-master-template

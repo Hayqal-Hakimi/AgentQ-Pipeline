@@ -1,0 +1,4 @@
+# Reporting Agent Config
+model: null
+output_field: final_report
+kb_folders: []

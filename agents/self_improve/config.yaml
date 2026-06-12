@@ -1,0 +1,4 @@
+# Self Improve Agent Config
+model: null
+output_field: improvement_log
+kb_folders: []

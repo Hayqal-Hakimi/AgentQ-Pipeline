@@ -1,0 +1,7 @@
+# IAC Agent Config
+model: null  # guna default_model. Untuk projek berat: tukar ke "deepseek/deepseek-v4-pro"
+output_field: iac_code
+kb_folders:
+  - aws/notion-aws-master-template
+  - opentofu
+  - security

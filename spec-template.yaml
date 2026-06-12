@@ -1,0 +1,99 @@
+# CLIENT INFRASTRUCTURE SPECIFICATION
+# ======================================
+# Isi borang ni untuk setiap client.
+# AgentQ baca spec ni → deploy exactly apa yang ditulis.
+# Tiada tekaan. Tiada halusinasi.
+#
+# CARA PAKAI: Isi yang BOLD sahaja. Yang ada [COMMENT] = skip/buang.
+
+# ─────────────────────────────────────
+# 1. CLIENT INFO
+# ─────────────────────────────────────
+project_name: ""          # Nama project (lowercase, no spaces). Contoh: toko-makmur
+client_name: ""           # Nama client penuh. Contoh: Toko Makmur Sdn Bhd
+environment: "production" # production / staging / dev
+
+# ─────────────────────────────────────
+# 2. AWS & REGION
+# ─────────────────────────────────────
+region: "ap-southeast-1"  # Malaysia = ap-southeast-1
+budget_monthly: 50        # Anggaran bulanan USD. AgentQ akan warn kalau over.
+
+# ─────────────────────────────────────
+# 3. COMPUTE (EC2)
+# ─────────────────────────────────────
+compute:
+  enabled: true           # false kalau guna Lambda / serverless sahaja
+  instance_type: "t3.nano" # t3.nano (2 vCPU, 0.5GB) | t3.micro (2 vCPU, 1GB) | t3.small (2 vCPU, 2GB)
+  os: "ubuntu"            # ubuntu 24.04 LTS
+  disk_gb: 20             # Root volume size (gp3)
+  application: "nodejs"   # nodejs / python / go / php / custom
+  app_version: "20"       # Node 20, Python 3.12, Go 1.22
+  ports:                  # Port yang nak dibuka ke public
+    - 80                  # HTTP
+    - 443                 # HTTPS
+    - 5000                # Backend API
+  ssh_enabled: true       # false kalau guna SSM sahaja (production best practice)
+  ssh_cidr: "0.0.0.0/0"  # TUKAR ke IP office: "203.x.x.x/32" untuk production
+
+# ─────────────────────────────────────
+# 4. DATABASE
+# ─────────────────────────────────────
+database:
+  enabled: false          # true kalau client perlu database
+  type: "rds"             # rds (PostgreSQL/MySQL) | dynamodb (NoSQL)
+  engine: "postgres"      # postgres / mysql
+  version: "16"           # PostgreSQL 16 / MySQL 8.0
+  instance: "db.t4g.micro" # db.t4g.micro (2 vCPU, 1GB) | db.t4g.small
+  storage_gb: 20          # Minimum 20GB
+  backup_days: 7          # Retention days
+  multi_az: false         # true = high availability (double cost)
+
+# ─────────────────────────────────────
+# 5. CDN & STORAGE
+# ─────────────────────────────────────
+cdn:
+  enabled: false          # true kalau guna CloudFront (frontend S3 + backend EC2)
+  domain: ""              # Contoh: toko-makmur.com
+  ssl: true               # SSL certificate via ACM
+
+storage:
+  enabled: false          # true kalau perlu S3 bucket (uploads, static files)
+  bucket_name: ""         # Nama bucket S3
+  versioning: true        # Backup versioning
+  public: false           # false = private, true = public website
+
+# ─────────────────────────────────────
+# 6. DNS (Route53)
+# ─────────────────────────────────────
+dns:
+  enabled: false          # true kalau client ada domain
+  domain: ""              # Contoh: toko-makmur.com
+  records:                # Subdomains yang diperlukan
+    - "@"                 # Root domain → CloudFront
+    - "api"               # API → EC2/ALB
+    - "www"               # WWW → CloudFront
+
+# ─────────────────────────────────────
+# 7. MONITORING & ALERT
+# ─────────────────────────────────────
+monitoring:
+  enabled: true           # CloudWatch basic monitoring
+  cpu_alarm: true         # Alarm kalau CPU > 80%
+  cpu_threshold: 80
+  disk_alarm: true        # Alarm kalau disk > 85%
+  disk_threshold: 85
+  email_alert: ""         # Email untuk alert (optional)
+
+# ─────────────────────────────────────
+# 8. BACKUP & DR
+# ─────────────────────────────────────
+backup:
+  enabled: false          # AWS Backup vault (untuk production clients)
+  schedule: "daily"       # daily / weekly
+  retention_days: 30
+
+# ─────────────────────────────────────
+# 9. NOTES
+# ─────────────────────────────────────
+notes: ""                 # Apa-apa tambahan (e.g. "Client minta staging dulu, production bulan depan")

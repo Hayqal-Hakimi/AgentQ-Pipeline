@@ -1,0 +1,5 @@
+# Cost Estimator Config
+model: null
+output_field: cost_estimate
+kb_folders:
+  - aws/notion-aws-master-template

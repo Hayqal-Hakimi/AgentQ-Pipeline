@@ -1,0 +1,36 @@
+# CLIENT REQUIREMENTS — Simple Format
+# ====================================
+# Tulis dalam bahasa mudah. Satu line = satu requirement.
+# AgentQ akan baca → convert ke spec.yaml → deploy.
+#
+# FORMAT: KEYWORD: value
+# KEYWORD yang AgentQ kenal:
+
+# ─── CLIENT INFO ───
+client: Warung Kita Enterprise
+project: warung-kita
+env: production
+
+# ─── SERVER ───
+ec2: t3.micro             # t3.nano | t3.micro | t3.small
+app: nodejs               # nodejs | python | go | php
+port: 5000                 # port aplikasi backend (HTTP:80, HTTPS:443 auto)
+disk: 20                   # GB (default 20)
+
+# ─── DATABASE ───
+database: postgres         # postgres | mysql | kosongkan kalau tak perlu
+db-size: db.t4g.micro      # db.t4g.micro | db.t4g.small
+db-storage: 20             # GB
+
+# ─── DOMAIN & CDN ───
+domain: warungkita.com     # kosongkan kalau takde domain
+ssl: yes                   # yes | no
+
+# ─── SECURITY ───
+ssh-ip: 203.1.2.3          # IP office untuk SSH (0.0.0.0/0 untuk open)
+
+# ─── BUDGET ───
+budget: 50                 # USD per month
+
+# ─── NOTES ───
+notes: client minta siap dalam 3 hari. demo dulu guna domain staging.

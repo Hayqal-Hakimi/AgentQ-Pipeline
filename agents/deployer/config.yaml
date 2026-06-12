@@ -1,0 +1,6 @@
+# Deployer Agent Config
+model: "deepseek/deepseek-v4-pro"
+output_field: deployment_status
+kb_folders:
+  - linux
+  - opentofu

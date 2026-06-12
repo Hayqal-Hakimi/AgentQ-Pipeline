@@ -1,0 +1,4 @@
+# Requirement Agent Config
+model: null  # guna default_model
+output_field: requirements
+kb_folders: []  # tak perlu KB - hanya clarify

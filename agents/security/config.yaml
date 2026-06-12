@@ -1,0 +1,7 @@
+# Security Agent Config
+model: "deepseek/deepseek-v4-pro"  # Security audit = berat, guna pro
+output_field: security_findings
+also_returns: [approved]  # security juga set approved=true/false
+kb_folders:
+  - security
+  - aws/notion-aws-master-template
